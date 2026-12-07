@@ -1,0 +1,17 @@
+.DS_Store
+**/node_modules/
+frontend/build/
+**/.env
+**/.env.*
+!**/.env.example
+**/__pycache__/
+ml_service/.venv*/
+ml_service/venv*/
+ml_service/data/
+ml_service/logs/
+Backend/ml_models/
+Backend/uploads/
+Backend/exports/
+dist/
+
+.local-mongo/
