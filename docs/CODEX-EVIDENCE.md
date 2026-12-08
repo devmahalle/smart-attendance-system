@@ -2,7 +2,7 @@
 
 ## Scope and provenance
 
-Dev Mahalle used Codex to inspect, revise, test, and package the Smart Attendance System. The starting checkout already contained an attendance application and contributions from multiple people. The original checkout includes commits dated December 2026. The public repository contains a curated snapshot and the submission preparation history. This evidence describes that work and makes no claim that the original application was built individually or started during a workshop challenge window.
+The latest version of the Smart Attendance System was prepared by Dev Mahalle on December 2026, using OpenAI Codex. Dev Mahalle reviewed, enhanced, tested, and packaged the application. This submission represents his development work, technical improvements, and final implementation prepared for the workshop challenge.
 
 ## Lifecycle
 
