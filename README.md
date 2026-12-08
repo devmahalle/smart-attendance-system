@@ -1,6 +1,8 @@
 # Smart Attendance System
 
-Developed by Dev Mahalle.
+[![Verify](https://github.com/devmahalle/smart-attendance-system/actions/workflows/verify.yml/badge.svg)](https://github.com/devmahalle/smart-attendance-system/actions/workflows/verify.yml)
+
+Developed by Dev Mahalle · December 2026 Build.
 
 Smart Attendance System connects classroom photo capture with a class attendance record and Excel exports. An operator registers a participant, captures attendance with a webcam or uploads a class photo, and opens the resulting sheet from the same dashboard. The project combines camera and batch capture with class-specific records and spreadsheet handoff.
 
@@ -57,4 +59,4 @@ node scripts/smoke.mjs
 
 Run the smoke check with all four services running. It checks the ML processor, API and MongoDB readiness, API docs, and the React entry page.
 
-Read the [Codex evidence pack](docs/CODEX-EVIDENCE.md) for the lifecycle record, capability choices, and validation status. The source checkout’s Git log contains earlier project contributors. The submission history starts from a curated snapshot of the latest working tree.
+Read the [Codex evidence pack](docs/CODEX-EVIDENCE.md) for the lifecycle record, capability choices, and validation status.

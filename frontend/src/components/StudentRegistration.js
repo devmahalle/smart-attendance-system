@@ -462,7 +462,7 @@ const StudentRegistration = () => {
               <input
                 style={styles.input}
                 type="text"
-                placeholder="e.g., STU2025001"
+                placeholder="e.g., STU2026001"
                 value={studentData.studentId}
                 onChange={(e) => setStudentData({...studentData, studentId: e.target.value})}
                 onFocus={(e) => e.target.style.borderColor = colors.primaryBlue}
