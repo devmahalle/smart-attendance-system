@@ -2,46 +2,36 @@
 
 ## Scope and provenance
 
-Dev Mahalle used Codex to inspect, run, revise, test, and package the current Smart Attendance System for submission. The source checkout already contained earlier code and commits from multiple contributors. This record covers the observed Codex submission work. Earlier implementation sessions and their model settings were unavailable for verification.
+Dev Mahalle used Codex to inspect, revise, test, and package the Smart Attendance System. The starting checkout already contained an attendance application and contributions from multiple people. The original checkout includes commits dated September 2025. The public repository contains a curated snapshot and the submission preparation history. This evidence describes that work and makes no claim that the original application was built individually or started during a workshop challenge window.
 
-## Lifecycle record
+## Lifecycle
 
-| Stage | What happened | Evidence |
+| Stage | Work performed | Evidence |
 | --- | --- | --- |
-| Problem and scope | Focused the reviewer walkthrough on capturing attendance and handing off a class spreadsheet. | README workflow and architecture |
-| Discovery | Inspected the React, Express, Flask, and MongoDB paths. Found a stale scaffold test, a broken legacy Python environment, and tracked credentials and student data in the old checkout. | AGENTS.md, service entry points, original checkout history |
-| Design | Chose a local runnable release so reviewers can test camera registration with their own consenting participant. Defined port and data-directory boundaries. | README setup and Backend/.env.example |
-| Implementation | Added loopback defaults for API and ML, returned HTTP 503 when ML initialization fails, and replaced the unique attendance index's partial-filter operator with a supported status allowlist. | Backend/server.js, ml_service/face_recognition_service.py, Backend/models/Attendance.js |
-| Verification | Tested Mongoose identity requirements and the unique index declaration, tested React class selection across tabs, and built React production assets. | Backend/test/attendance.test.js, frontend/src/App.test.js |
-| Release | Added a GitHub verification workflow and a smoke script. Packaged a source allowlist with fresh commit history. | .github/workflows/verify.yml, scripts/smoke.mjs, Git bundle |
-| Follow-through | Documented the manual camera-to-Excel walkthrough and full-stack verification gap. | README walkthrough and the validation table below |
+| Understand | Traced the classroom workflow from registration and photo capture through attendance records and spreadsheet export. | [README](../README.md) |
+| Plan | Defined a reproducible reviewer walkthrough and separated private runtime data from the public source snapshot. | [Setup and walkthrough](../README.md#reviewer-walkthrough) |
+| Build | Updated local startup, camera cleanup, attendance index filtering, and frontend dependency resolution. | [Camera component](../frontend/src/components/CameraCapture.js), [attendance model](../Backend/models/Attendance.js), [ML service](../ml_service/face_recognition_service.py) |
+| Test | Ran backend and frontend tests, a production build, an Excel export check, and a photo-to-MongoDB integration check. | Validation below |
+| Review | Inspected source and release contents for configuration, private student files, generated exports, and dependency trees before publication. | [.gitignore](../.gitignore), [environment example](../Backend/.env.example) |
+| Document | Wrote setup commands, architecture, local service ports, and a reviewer walkthrough. | [README](../README.md) |
+| Ship | Published the curated source and commit history. The pinned source archive includes the setup guide and dependency definitions. | [Runnable source archive](https://github.com/devmahalle/smart-attendance-system/archive/61efb455980a4c5ccd1fb619e1a921fcf562a988.zip) |
+| Automate | Configured GitHub Actions to install dependencies, test the application, build the frontend, and check Python syntax. Added a script to check running services. | [Workflow](../.github/workflows/verify.yml), [successful run](https://github.com/devmahalle/smart-attendance-system/actions/runs/47801994519), [smoke script](../scripts/smoke.mjs) |
 
-## Capability and model choices
+## Codex capabilities and models
 
-| Capability | Why it fit |
-| --- | --- |
-| Workspace inspection, Git inspection, and targeted search | Established the actual startup paths and identified files excluded from distribution. |
-| In-place edits | Preserved the existing architecture and user’s latest source changes. |
-| Terminal tests and build | Produced direct evidence for the schema contract, UI routing, and production compilation. |
-| GitHub account lookup | Identified the signed-in account independently of the local checkout’s existing remote. |
+Codex used repository search and file inspection to trace the application, targeted edits to repair startup and build issues, terminal execution for tests and integration checks, and GitHub tools to publish the curated source and inspect workflow results.
 
-The user-facing runtime identifies this assistant as **Codex (GPT-6 family)**. An exact model checkpoint and reasoning-effort setting were unavailable. There were no observed model switches or delegated agents in the submission pass. Targeted source searches handled routine discovery. Cross-tier startup and public-release risks were examined through the actual configuration, Git inventory, and test results.
+The interface identified the assistant as Codex in the GPT-6 family. The exact checkpoint and reasoning settings were unavailable. Earlier implementation sessions and model settings were unavailable for verification.
 
 ## Validation
 
-| Check | Outcome |
+| Check | Observed result |
 | --- | --- |
-| Backend unit tests | 2 passed |
-| Frontend interaction tests | 1 passed |
-| Daily Excel export | Generated and reopened an XLSX with a synthetic student and verified the recorded status. |
-| Frontend production build | Passed with CI=true. Browser-data freshness notices remain. |
-| ML health with empty demo data | Flask test client returned HTTP 200 after MTCNN initialized. Dependency shutdown warnings appeared. |
-| Local full-stack HTTP smoke check | Blocked by the execution sandbox denying loopback TCP with EPERM |
-| Camera, matching, and Excel end-to-end | Manual walkthrough pending on an unrestricted local machine |
-| GitHub Actions | Workflow added. Remote execution pending publication |
+| GitHub Actions | Clean install, two backend tests, one frontend test, production build, and Python syntax checks passed. |
+| Mac startup | MongoDB connection, Flask ML health, and React frontend responded successfully. |
+| Photo-to-attendance integration | Registered a demo student using a test image, detected and matched the face with MTCNN and FaceNet512, and verified a Present record directly in MongoDB. Repeated capture kept the record count at one. |
+| OpenCV fallback | The cloud integration run logged an OpenCV fallback error. MTCNN still detected the face and the integration assertions passed. |
+| Daily Excel export | Generated and reopened a demo XLSX and verified the expected attendance status. |
+| Physical webcam | The physical camera capture walkthrough is still pending. |
 
-Release contents are limited to project source, dependency definitions, documented setup, tests, and evidence. Existing credentials, dependency trees, student records, face encodings, logs, and exports are excluded.
-
-## Publication
-
-Dev Mahalle prepared the current release. The original checkout retains its historical contributor record. Confirm that you have the necessary redistribution permissions before publishing the curated snapshot. The bundle records the release preparation in new commits and preserves the current source snapshot. The old object history stays in the original checkout.
+The public snapshot excludes the private environment file, student records, face encodings, generated exports, and dependency trees.
