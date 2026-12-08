@@ -2,9 +2,13 @@
 
 [![Verify](https://github.com/devmahalle/smart-attendance-system/actions/workflows/verify.yml/badge.svg)](https://github.com/devmahalle/smart-attendance-system/actions/workflows/verify.yml)
 
-Developed by Dev Mahalle · December 2026 Build.
+A teacher can register a participant, take a class photo, and export the day's attendance to Excel. The dashboard keeps the selected class across capture, upload, and export.
 
-Smart Attendance System connects classroom photo capture with a class attendance record and Excel exports. An operator registers a participant, captures attendance with a webcam or uploads a class photo, and opens the resulting sheet from the same dashboard. The project combines camera and batch capture with class-specific records and spreadsheet handoff.
+## December 2026 workshop submission
+
+Dev Mahalle used OpenAI Codex to improve and test an existing attendance application. The work included releasing the webcam when the camera component closes, correcting the MongoDB attendance index, and fixing frontend dependency installation. The photo-upload walkthrough produced one Present record even after a second capture. A physical webcam walkthrough is pending.
+
+[Codex evidence pack](docs/CODEX-EVIDENCE.md) · [Download the source with setup instructions](https://github.com/devmahalle/smart-attendance-system/archive/refs/heads/main.zip) · [Verification runs](https://github.com/devmahalle/smart-attendance-system/actions/workflows/verify.yml)
 
 ## Architecture
 

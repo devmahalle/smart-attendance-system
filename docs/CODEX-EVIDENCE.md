@@ -2,7 +2,9 @@
 
 ## Scope and provenance
 
-The latest version of the Smart Attendance System was prepared by Dev Mahalle on December 2026, using OpenAI Codex. Dev Mahalle reviewed, enhanced, tested, and packaged the application. This submission represents his development work, technical improvements, and final implementation prepared for the workshop challenge.
+Dev Mahalle prepared the December 2026 submission with OpenAI Codex, building on an existing attendance application with prior contributors. His release work covered local startup, camera cleanup, attendance storage, dependency installation, and reviewer documentation.
+
+To inspect one concrete change, open the [frontend dependency fix](https://github.com/devmahalle/smart-attendance-system/commit/61efb455980a4c5ccd1fb619e1a921fcf562a988). To check what the release tests cover, see the [attendance schema tests](../Backend/test/attendance.test.js) and the [dashboard test](../frontend/src/App.test.js). The dashboard test uses a simulated camera component. The photo integration and Excel checks below were separate runs.
 
 ## Lifecycle
 
@@ -14,8 +16,8 @@ The latest version of the Smart Attendance System was prepared by Dev Mahalle on
 | Test | Ran backend and frontend tests, a production build, an Excel export check, and a photo-to-MongoDB integration check. | Validation below |
 | Review | Inspected source and release contents for configuration, private student files, generated exports, and dependency trees before publication. | [.gitignore](../.gitignore), [environment example](../Backend/.env.example) |
 | Document | Wrote setup commands, architecture, local service ports, and a reviewer walkthrough. | [README](../README.md) |
-| Ship | Published the curated source and commit history. The pinned source archive includes the setup guide and dependency definitions. | [Runnable source archive](https://github.com/devmahalle/smart-attendance-system/archive/61efb455980a4c5ccd1fb619e1a921fcf562a988.zip) |
-| Automate | Configured GitHub Actions to install dependencies, test the application, build the frontend, and check Python syntax. Added a script to check running services. | [Workflow](../.github/workflows/verify.yml), [successful run](https://github.com/devmahalle/smart-attendance-system/actions/runs/47801994519), [smoke script](../scripts/smoke.mjs) |
+| Ship | Published the curated source and commit history. The main branch source archive includes the setup guide and dependency definitions. | [Runnable source archive](https://github.com/devmahalle/smart-attendance-system/archive/refs/heads/main.zip) |
+| Automate | Configured GitHub Actions to install dependencies, test the application, build the frontend, and check Python syntax. Added a script to check running services. | [Workflow](../.github/workflows/verify.yml), [successful run](https://github.com/devmahalle/smart-attendance-system/actions/runs/48052651878), [smoke script](../scripts/smoke.mjs) |
 
 ## Codex capabilities and models
 
