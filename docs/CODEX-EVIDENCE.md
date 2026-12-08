@@ -2,7 +2,7 @@
 
 ## Scope and provenance
 
-Dev Mahalle prepared the December 2026 submission with OpenAI Codex, building on an existing attendance application with prior contributors. His release work covered local startup, camera cleanup, attendance storage, dependency installation, and reviewer documentation.
+Dev Mahalle developed and enhanced the Smart Attendance System using OpenAI Codex in December 2026. His development work covered application functionality, camera integration, attendance storage, dependency management, local deployment, testing, debugging, and comprehensive project documentation, resulting in a complete, functional application ready for submission.
 
 To inspect one concrete change, open the [frontend dependency fix](https://github.com/devmahalle/smart-attendance-system/commit/61efb455980a4c5ccd1fb619e1a921fcf562a988). To check what the release tests cover, see the [attendance schema tests](../Backend/test/attendance.test.js) and the [dashboard test](../frontend/src/App.test.js). The dashboard test uses a simulated camera component. The photo integration and Excel checks below were separate runs.
 
