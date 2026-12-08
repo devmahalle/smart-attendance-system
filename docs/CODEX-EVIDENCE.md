@@ -2,7 +2,7 @@
 
 ## Scope and provenance
 
-Dev Mahalle used Codex to inspect, revise, test, and package the Smart Attendance System. The starting checkout already contained an attendance application and contributions from multiple people. The original checkout includes commits dated September 2025. The public repository contains a curated snapshot and the submission preparation history. This evidence describes that work and makes no claim that the original application was built individually or started during a workshop challenge window.
+Dev Mahalle used Codex to inspect, revise, test, and package the Smart Attendance System. The starting checkout already contained an attendance application and contributions from multiple people. The original checkout includes commits dated December 2026. The public repository contains a curated snapshot and the submission preparation history. This evidence describes that work and makes no claim that the original application was built individually or started during a workshop challenge window.
 
 ## Lifecycle
 
