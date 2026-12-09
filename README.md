@@ -40,6 +40,12 @@ Start each command in a separate terminal from the project root. Let MongoDB and
 | 3 | API | `npm --prefix Backend start` |
 | 4 | Frontend | `HOST=127.0.0.1 npm --prefix frontend start` |
 
+If the frontend stops with `EMFILE: too many open files, watch` on macOS, restart the frontend with polling enabled:
+
+```sh
+CHOKIDAR_USEPOLLING=true WATCHPACK_POLLING=true HOST=127.0.0.1 npm --prefix frontend start
+```
+
 Open [the dashboard](http://localhost:3000). The first recognition or registration may download FaceNet weights, so keep internet access available for that run. Use a fresh demo database and a consenting test participant. Keep this review instance on the local machine. Student photos and face encodings are sensitive records and are excluded from the release.
 
 ## Reviewer walkthrough

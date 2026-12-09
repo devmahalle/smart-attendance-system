@@ -1,4 +1,5 @@
 from flask import Flask, request, jsonify
+from werkzeug.exceptions import HTTPException
 from flask_socketio import SocketIO
 from flask_cors import CORS
 import logging
@@ -46,6 +47,15 @@ def update_stats(operation: str, success: bool = True):
     elif operation == 'registration':
         service_stats['registrations'] += 1
 
+@app.errorhandler(HTTPException)
+def handle_http_error(error):
+    response = error.get_response()
+    response.set_data(app.json.dumps({
+        'success': False, 'error': error.name, 'message': error.description
+    }))
+    response.content_type = 'application/json'
+    return response
+
 @app.errorhandler(Exception)
 def handle_exception(e):
     """Global exception handler"""
@@ -57,6 +67,7 @@ def handle_exception(e):
         'message': str(e)
     }), 500
 
+@app.route('/', methods=['GET'])
 @app.route('/health', methods=['GET'])
 def health_check():
     """Health check endpoint"""
