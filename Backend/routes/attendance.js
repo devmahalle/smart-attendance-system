@@ -41,6 +41,15 @@ const upload = multer({
 });
 
 // ============ OPTIMIZED CAMERA CAPTURE WITH IMMEDIATE RESPONSE ============
+async function matchClassRoster(classId, matches = []) {
+  if (!matches.length) return [];
+  const ids = matches.map(student => student.studentId || student.student_id);
+  const enrolled = new Set(await Student.distinct('studentId', {
+    class: classId, isActive: true, studentId: { $in: ids }
+  }));
+  return matches.filter(student => enrolled.has(student.studentId || student.student_id));
+}
+
 router.post('/capture', async (req, res) => {
   const startTime = Date.now();
   
@@ -73,7 +82,8 @@ router.post('/capture', async (req, res) => {
         recognizedStudents: recognitionResult.recognizedStudents || []
       });
       
-      if (recognitionResult.success && recognitionResult.recognizedStudents && recognitionResult.recognizedStudents.length > 0) {
+      const classMatches = await matchClassRoster(classId, recognitionResult.recognizedStudents);
+      if (recognitionResult.success && classMatches.length) {
         const currentDate = new Date();
         const dateString = currentDate.toISOString().split('T')[0];
         const timeString = currentDate.toLocaleTimeString('en-IN');
@@ -89,7 +99,7 @@ router.post('/capture', async (req, res) => {
         const alreadyPresent = [];
         
         // Process recognized students in parallel for faster response
-        const attendancePromises = recognitionResult.recognizedStudents.map(async (student) => {
+        const attendancePromises = classMatches.map(async (student) => {
           try {
             const studentId = student.studentId || student.student_id;
             const studentName = student.name || student.studentName;
@@ -235,7 +245,7 @@ router.post('/capture', async (req, res) => {
         });
         
         console.log('📊 FINAL Attendance marking summary:', {
-          totalRecognized: recognitionResult.recognizedStudents.length,
+          totalRecognized: classMatches.length,
           newlyMarked: markedAttendance.length,
           alreadyPresent: alreadyPresent.length,
           classId: classId,
@@ -256,11 +266,11 @@ router.post('/capture', async (req, res) => {
         const response = {
           success: true,
           message: `✅ Attendance processed successfully! Marked: ${markedAttendance.length}, Already present: ${alreadyPresent.length}`,
-          recognizedStudents: recognitionResult.recognizedStudents,
+          recognizedStudents: classMatches,
           attendanceMarked: markedAttendance,
           alreadyPresent: alreadyPresent,
           statistics: {
-            totalRecognized: recognitionResult.recognizedStudents.length,
+            totalRecognized: classMatches.length,
             newAttendance: markedAttendance.length,
             duplicates: alreadyPresent.length
           },
@@ -951,7 +961,8 @@ router.post('/upload', async (req, res) => {
         recognized_count: batchResults.recognized_students?.length || 0
       });
       
-      if (batchResults.success && batchResults.recognized_students && batchResults.recognized_students.length > 0) {
+      const classMatches = await matchClassRoster(classId, batchResults.recognized_students);
+      if (batchResults.success && classMatches.length) {
         const currentDate = new Date();
         const dateString = currentDate.toISOString().split('T')[0];
         const timeString = currentDate.toLocaleTimeString('en-IN');
@@ -961,7 +972,7 @@ router.post('/upload', async (req, res) => {
         
         // Process each recognized student
         const uniqueStudents = new Map();
-        batchResults.recognized_students.forEach(student => {
+        classMatches.forEach(student => {
           const studentId = student.studentId || student.student_id;
           if (!uniqueStudents.has(studentId) || 
               uniqueStudents.get(studentId).confidence < student.confidence) {

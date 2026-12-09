@@ -46,7 +46,7 @@ If the frontend stops with `EMFILE: too many open files, watch` on macOS, restar
 CHOKIDAR_USEPOLLING=true WATCHPACK_POLLING=true HOST=127.0.0.1 npm --prefix frontend start
 ```
 
-Open [the dashboard](http://localhost:3000). The first recognition or registration may download FaceNet weights, so keep internet access available for that run. Use a fresh demo database and a consenting test participant. Keep this review instance on the local machine. Student photos and face encodings are sensitive records and are excluded from the release.
+Open [the dashboard](http://localhost:3000). The first recognition or registration may download FaceNet weights, so keep internet access available for that run. If the default model cache is read-only, start the ML service from the project root with `cd ml_service && DEEPFACE_HOME="$PWD/data" .venv/bin/python face_recognition_service.py`. The downloaded weights can be reused on later starts with the same setting. Use a fresh demo database and a consenting test participant. Keep this review instance on the local machine. Student photos and face encodings are sensitive records and are excluded from the release.
 
 ## Reviewer walkthrough
 

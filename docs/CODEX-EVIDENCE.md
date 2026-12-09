@@ -32,8 +32,10 @@ The interface identified the assistant as Codex in the GPT-6 family. The exact c
 | GitHub Actions | Clean install, two backend tests, one frontend test, production build, and Python syntax checks passed. |
 | Mac startup | MongoDB connection, Flask ML health, and React frontend responded successfully. |
 | Photo-to-attendance integration | Registered a demo student using a test image, detected and matched the face with MTCNN and FaceNet512, and verified a Present record directly in MongoDB. Repeated capture kept the record count at one. |
-| OpenCV fallback | The cloud integration run logged an OpenCV fallback error. MTCNN still detected the face and the integration assertions passed. |
+| OpenCV fallback | On 9 December 2026, the Mac test loaded the Haar cascade with OpenCV 4.14 and exercised both detectors during capture. |
 | Daily Excel export | Generated and reopened a demo XLSX and verified the expected attendance status. |
-| Physical webcam | The physical camera capture walkthrough is still pending. |
+| Physical webcam | macOS denied camera access during the 9 December check. A physical camera capture and match still needs a browser with camera permission. |
+
+On 9 December 2026, a separate demo database and test portrait were used to exercise the student registration and attendance APIs. The test read one Present record directly from MongoDB, repeated capture and batch upload, confirmed that another class received zero records, then downloaded and reopened the Excel sheet to check the same student and status. A failed face enrollment also returned an unverified profile.
 
 The public snapshot excludes the private environment file, student records, face encodings, generated exports, and dependency trees.

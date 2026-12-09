@@ -421,7 +421,9 @@ const StudentRegistration = () => {
       });
 
       if (response.success) {
-        alert(`Student ${studentData.name} registered successfully!`);
+        alert(response.faceRegistered
+          ? `Student ${studentData.name} registered successfully!`
+          : `Student ${studentData.name} was saved, but face registration failed. Check the ML service before taking attendance.`);
         
         setStudentData({
           studentId: '',

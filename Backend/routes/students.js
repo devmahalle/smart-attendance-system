@@ -300,7 +300,7 @@ router.post('/register', async (req, res) => {
       success: true,
       message: 'Student registered successfully',
       student: responseStudent,
-      faceRegistered: faceImages && faceImages.length > 0
+      faceRegistered: student.isVerified === true
     });
     
   } catch (error) {
